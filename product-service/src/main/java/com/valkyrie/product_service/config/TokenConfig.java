@@ -1,4 +1,4 @@
-package com.valkyrie.seller_service.config;
+package com.valkyrie.product_service.config;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

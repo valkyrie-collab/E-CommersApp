@@ -1,4 +1,4 @@
-package com.valkyrie.seller_service.model;
+package com.valkyrie.product_service.model;
 
 import jakarta.persistence.*;
 
@@ -12,9 +12,9 @@ public class Image {
     private String type;
     @Lob
     private byte[] data;
-    @OneToOne
-    @JoinColumn(name = "seller_id", referencedColumnName = "username")
-    private Seller seller;
+    @ManyToOne
+    @JoinColumn(name = "product_id", referencedColumnName = "id")
+    private Product product;
 
     public String getName() {return name;}
 
@@ -44,10 +44,10 @@ public class Image {
         return this;
     }
 
-    public Seller getSeller() {return seller;}
+    public Product getProduct() {return product;}
 
-    public Image setSeller(Seller seller) {
-        this.seller = seller;
+    public Image setProduct(Product product) {
+        this.product = product;
         return this;
     }
 
