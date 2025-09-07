@@ -2,6 +2,7 @@ package com.valkyrie.seller_service.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.valkyrie.seller_service.config.TokenConfig;
+import com.valkyrie.seller_service.feign.ProductFeignController;
 import com.valkyrie.seller_service.model.Document;
 import com.valkyrie.seller_service.model.Image;
 import com.valkyrie.seller_service.model.Seller;
@@ -34,6 +35,10 @@ public class SellerService {
     private TokenConfig config;
     @Autowired
     private void setConfig(TokenConfig config) {this.config = config;}
+
+    private ProductFeignController feign;
+    @Autowired
+    private void setFeign(ProductFeignController feign) {this.feign = feign;}
 
     public ResponseEntity<String> save(String token,
                                        MultipartFile imageFile,
