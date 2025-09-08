@@ -1,5 +1,7 @@
 package com.valkyrie.seller_service.model;
 
+import java.util.List;
+
 public class SellerDTO {
     private String username;
     private String email;
@@ -9,6 +11,7 @@ public class SellerDTO {
     private String address;
     private ImageDTO image;
     private DocumentDTO document;
+    private List<ProductDTO> productDTOs;
 
     public String getUsername() {
         return username;
@@ -79,6 +82,13 @@ public class SellerDTO {
 
     public SellerDTO setDocument(DocumentDTO document) {
         this.document = document;
+        return this;
+    }
+
+    public List<ProductDTO> getProductDTOs() {return productDTOs;}
+
+    public SellerDTO setProductDTOs(List<ProductDTO> productDTOs) {
+        this.productDTOs = productDTOs;
         return this;
     }
 }

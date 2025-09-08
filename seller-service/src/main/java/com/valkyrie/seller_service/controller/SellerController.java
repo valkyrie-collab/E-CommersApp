@@ -1,5 +1,6 @@
 package com.valkyrie.seller_service.controller;
 
+import com.valkyrie.seller_service.model.SellerDTO;
 import com.valkyrie.seller_service.service.SellerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -42,8 +43,12 @@ public class SellerController {
     }
 
     //find seller
+    @GetMapping("/find-seller")
+    public ResponseEntity<SellerDTO> findSeller(@RequestParam String token) {return service.findSeller(token);}
 
     //delete products
+    @DeleteMapping("/remove-products")
+    public ResponseEntity<String> removeProducts(@RequestParam String token) {return service.removeProducts(token);}
 
     @DeleteMapping("/remove-seller")
     public ResponseEntity<String> deleteSeller(@RequestParam String token) {return service.removeSeller(token);}
