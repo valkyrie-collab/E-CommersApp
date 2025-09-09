@@ -13,6 +13,6 @@ public interface DocumentRepository extends JpaRepository<Document, Integer> {
 
     @Transactional
     @Modifying
-    @Query("delete from Document d where d.seller.username = :username")
-    void deleteDocumentBySellerId(@Param("username") String username);
+    @Query("delete from Document d where d.seller.id = :id")
+    void deleteDocumentBySellerId(@Param("id") String id);
 }

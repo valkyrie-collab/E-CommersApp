@@ -13,6 +13,6 @@ public interface ImageRepository extends JpaRepository<Image, Integer> {
 
     @Transactional
     @Modifying
-    @Query("delete from Image i where i.seller.username = :username ")
-    void deleteProfileImageBySellerId(@Param("username") String username);
+    @Query("delete from Image i where i.seller.id = :id ")
+    void deleteProfileImageBySellerId(@Param("id") String id);
 }

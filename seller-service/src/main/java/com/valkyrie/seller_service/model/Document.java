@@ -13,7 +13,7 @@ public class Document {
     @Lob
     private byte[] data;
     @OneToOne
-    @JoinColumn(name = "seller_id", referencedColumnName = "username")
+    @JoinColumn(name = "seller_id", referencedColumnName = "id")
     private Seller seller;
 
     public String getName() {return name;}

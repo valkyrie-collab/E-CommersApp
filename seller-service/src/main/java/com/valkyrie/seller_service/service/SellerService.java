@@ -54,7 +54,7 @@ public class SellerService {
         Document document = new Document().setName(documentFile.getOriginalFilename())
                 .setType(documentFile.getContentType()).setSeller(seller)
                 .setData(documentFile.getBytes());
-        seller.setUsername(username).setImage(image).setDocument(document);
+        seller.setId(username).setImage(image).setDocument(document);
 
         if (repo.findById(username).orElse(null) != null) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Cannot add already existing user....");
@@ -71,6 +71,7 @@ public class SellerService {
                 new String(Base64.getDecoder().decode(sellerJsonString)), Seller.class
         );
 
+        seller.setId(username);
         Seller presentSeller = repo.findById(username).orElse(null);
 
         if (presentSeller != null) {
@@ -100,7 +101,7 @@ public class SellerService {
         Image image = new Image().setData(imageFile.getBytes())
                 .setName(imageFile.getOriginalFilename())
                 .setType(imageFile.getContentType()).setSeller(seller);
-        imageRepo.deleteProfileImageBySellerId(seller.getUsername());
+        imageRepo.deleteProfileImageBySellerId(seller.getId());
         imageRepo.save(image);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body("image updated successfully......");
     }
@@ -114,7 +115,7 @@ public class SellerService {
         Document document = new Document().setData(documentFile.getBytes())
                 .setName(documentFile.getOriginalFilename())
                 .setType(documentFile.getContentType()).setSeller(seller);
-        docRepo.deleteDocumentBySellerId(seller.getUsername());
+        docRepo.deleteDocumentBySellerId(seller.getId());
         docRepo.save(document);
         return ResponseEntity.status(HttpStatus.ACCEPTED).body("document updated succesfully....");
     }
@@ -165,7 +166,7 @@ public class SellerService {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("products not deleted");
         }
 
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("products deleted");
+        return ResponseEntity.status(HttpStatus.OK).body(response.getBody());
     }
 
     public ResponseEntity<String> removeSeller(String token) {

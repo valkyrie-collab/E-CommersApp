@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 @Table(name = "seller")
 public class Seller {
     @Id
-    private String username;
+    private String id;
     private String email;
     private String firstName;
     private String secondName;
@@ -17,12 +17,12 @@ public class Seller {
     @OneToOne(mappedBy = "seller", cascade = CascadeType.ALL)
     private Document document;
 
-    public String getUsername() {
-        return username;
+    public String getId() {
+        return id;
     }
 
-    public Seller setUsername(String username) {
-        this.username = username;
+    public Seller setId(String id) {
+        this.id = id;
         return this;
     }
 
@@ -91,6 +91,6 @@ public class Seller {
 
     @Override
     public String toString() {
-        return username + email + firstName + secondName + address + number;
+        return id + email + firstName + secondName + address + number;
     }
 }
