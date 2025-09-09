@@ -1,7 +1,7 @@
 package com.valkyrie.order_service.model;
 
 import java.util.Date;
-import java.util.List;
+// import java.util.List;
 
 public class OrderDTO {
     private String id;
@@ -10,14 +10,14 @@ public class OrderDTO {
     private int quantity;
     private Date orderDate;
     private Date cancelDate;
-    private List<ProductDTO> products;
+    private ProductDTO product;
 
-    public List<ProductDTO> getProducts() {
-        return products;
+    public ProductDTO getProduct() {
+        return product;
     }
 
-    public OrderDTO setProducts(List<ProductDTO> products) {
-        this.products = products;
+    public OrderDTO setProduct(ProductDTO product) {
+        this.product = product;
         return this;
     }
 

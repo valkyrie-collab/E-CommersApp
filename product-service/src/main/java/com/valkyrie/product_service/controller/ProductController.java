@@ -10,6 +10,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/product")
@@ -36,6 +39,12 @@ public class ProductController {
                                          @RequestPart List<MultipartFile> imageFiles) throws IOException {
         return service.updateImage(productId, imageFiles);
     }
+
+    @GetMapping("/find-product-by-id")
+    public ResponseEntity<ProductDTO> findById(@RequestParam String productId) {
+        return service.findProductById(productId);
+    }
+    
 
     @GetMapping("/find-products-by-seller-id")
     public ResponseEntity<List<ProductDTO>> findProductsById(@RequestParam String sellerId) {

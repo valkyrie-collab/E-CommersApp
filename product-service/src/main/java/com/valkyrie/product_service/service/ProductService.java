@@ -125,6 +125,17 @@ public class ProductService {
     }
 
     @Transactional
+    public ResponseEntity<ProductDTO> findProductById(String productId) {
+        Product product = productRepo.findById(
+            new String(Base64.getDecoder().decode(productId))
+        ).orElse(null);
+
+        if (product == null) {return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);}
+
+        return ResponseEntity.status(HttpStatus.OK).body(getProduct(product));
+    }
+
+    @Transactional
     public ResponseEntity<List<ProductDTO>> findProductBySellerId(String sellerId) {
         sellerId = new String(Base64.getDecoder().decode(sellerId));
         List<Product> products = productRepo.findAllBySellerId(sellerId);
