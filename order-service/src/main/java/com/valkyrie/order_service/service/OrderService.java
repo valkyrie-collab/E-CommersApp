@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.valkyrie.order_service.config.TokenConfig;
 import com.valkyrie.order_service.feign.ProductFeignController;
@@ -33,6 +34,7 @@ public class OrderService {
     @Autowired
     private void setFeign(ProductFeignController feign) {this.feign = feign;}
 
+    @Transactional
     public ResponseEntity<String> save(String token, Order order) {
         repo.save(
             order.setId(UUID.randomUUID().toString())
@@ -43,6 +45,7 @@ public class OrderService {
         return ResponseEntity.status(HttpStatus.ACCEPTED).body("saved successfully...");
     }
 
+    @Transactional
     public ResponseEntity<List<OrderDTO>> find(String token) {
         String username = config.getUsername(token);
         List<Order> orders = repo.findAllByCustomerId(username);
@@ -70,6 +73,7 @@ public class OrderService {
         return ResponseEntity.status(HttpStatus.OK).body(orderDTOs);
     } 
 
+    @Transactional
     public ResponseEntity<String> cancel(String orderId) {
         orderId = new String(Base64.getDecoder().decode(orderId));
         Order order = repo.findById(orderId).orElse(null);
@@ -81,6 +85,7 @@ public class OrderService {
         return ResponseEntity.status(HttpStatus.ACCEPTED).body("Order canceled....");
     }
 
+    @Transactional
     public ResponseEntity<String> delete(String orderId) {
         orderId = new String(Base64.getDecoder().decode(orderId));
         Order order = repo.findById(orderId).orElse(null);
