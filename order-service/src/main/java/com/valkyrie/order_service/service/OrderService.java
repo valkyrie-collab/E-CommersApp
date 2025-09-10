@@ -56,7 +56,7 @@ public class OrderService {
 
         for (Order order : orders) {
             ResponseEntity<ProductDTO> response = feign.findById(
-                Base64.getEncoder().encodeToString(username.getBytes())
+                Base64.getEncoder().encodeToString(order.getProductId().getBytes())
             );
 
             if (!response.getStatusCode().equals(HttpStatusCode.valueOf(200))) {

@@ -55,7 +55,7 @@ public class CartService {
 
         for (Cart cart : carts) {
             ResponseEntity<ProductDTO> response = feign.findById(
-                Base64.getEncoder().encodeToString(username.getBytes())
+                Base64.getEncoder().encodeToString(cart.getProductId().getBytes())
             );
 
             if (!response.getStatusCode().equals(HttpStatusCode.valueOf(200))) {

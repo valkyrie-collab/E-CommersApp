@@ -39,7 +39,7 @@ public class SecurityConfig {
                                 "/user/sign-in", "/user/log-in"
                         ).permitAll().requestMatchers(
                                 "/user/log-in", "/user/sign-in"
-                        ).hasAnyRole("ADMIN", "USER")
+                        ).hasAnyRole("ADMIN", "USER", "SELLER")
                                 .anyRequest().authenticated()
                 ).httpBasic(Customizer.withDefaults())
                 .sessionManagement(s ->
